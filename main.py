@@ -294,17 +294,19 @@ for question in questions:
 total_raw = 2042 #original sample 
 total_clean = len(df) 
 response_rate = round((total_clean / total_raw) * 100, 2)
-print("Response Rate: str(response_rate) + "%")
+print("Response Rate: " + str(response_rate) + "%")
+
 #Missing value rate
 print ("Missing value per question (after cleaning):")
 print(df[["Q1", "Q2", "Q4", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11"]])
+
 #Standard deviation per question 
 print("Standard deviation per question:")
 questions = ["Q1", "Q2", "Q4", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11"]
 for question in questions:
     sd = round(df[question].std(), 2)
     mean = round(df[question].mean(), 2)
-    print(question + ": Mean=" str(mean) + ", SD=" + str(sd))
+    print(question + ": Mean=" + str(mean) + ", SD=" + str(sd))
 # Frequency Table
 questions = ["Q1", "Q2", "Q4", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11"]
 
@@ -380,4 +382,5 @@ print(ct_q4_education)
 
 print("\nCrosstab Q4 x Gender (A3):")
 ct_q4_gender = pd.crosstab(df["A3"], df["Q4"], normalize="index").mul(100).round(1)
-print(ct_q4_gender)
+
+X=12
